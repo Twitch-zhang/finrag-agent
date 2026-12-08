@@ -1,0 +1,37 @@
+# 算法参数（部署相关配置放 .env）。未列出的项使用 app/settings.py 中的默认值。
+parse:
+  ocr_dpi: 200              # 扫描页 OCR 渲染分辨率
+  image_dpi: 150            # 矢量图 / 图片区域截图分辨率
+  min_image_side: 60        # 小于该边长（pt）的图片视为图标忽略
+  min_image_area_ratio: 0.012
+  scanned_text_chars: 30    # 页面可提取文字少于该值视为扫描页
+  max_pages: 2000
+  caption_concurrency: 4    # 图片描述并发数
+
+chunk:
+  child_size: 420           # 正文子块字数（检索单元）
+  child_overlap: 80
+  parent_size: 2400         # 章节父块字数（生成上下文）
+  table_chunk_chars: 1800   # 大表按行分段，每段保留表头
+  table_row_chunks: true    # 为财务表生成“科目 + 各期数值”的行级切片
+  table_row_max_rows: 300
+  table_summary: true       # 有模型时为表格生成摘要切片
+  table_summary_concurrency: 4   # 表格摘要并发请求数（每个文档内）
+
+retrieve:
+  vector_top_k: 24
+  bm25_top_k: 24
+  rrf_k: 60
+  rerank_candidates: 32
+  final_top_k: 8
+  max_children_per_parent: 2
+  rerank_threshold: 0.08
+  context_chars: 14000      # 送入模型的资料总字数上限
+  parent_window_chars: 2400 # 命中子块后向父块扩展的默认窗口（文档未记录规则 parent_size 时兜底）
+  facts_limit: 40
+
+generate:
+  temperature: 0.1
+  max_tokens: 2048
+  history_turns: 3
+  max_tool_rounds: 3

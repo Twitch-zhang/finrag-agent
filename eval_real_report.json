@@ -1,0 +1,1334 @@
+{
+  "meta": {
+    "llm_enabled": true,
+    "chat_model": "deepseek-flash",
+    "embedding": "text-embedding-v4_1024",
+    "reranker": "dashscope",
+    "vector_backend": "milvus"
+  },
+  "stage1_ingest_and_facts": {
+    "documents": 7,
+    "total_pages": 1680,
+    "blocks_total": 12644,
+    "blocks_by_type": {
+      "text": 7739,
+      "heading": 3340,
+      "table": 1487,
+      "image": 78
+    },
+    "cross_page_tables_merged": 334,
+    "chunks_total": 13259,
+    "chunks_by_type": {
+      "text": 2368,
+      "table": 1642,
+      "table_row": 9171,
+      "image": 78
+    },
+    "text_chunk_avg_chars": 264.6,
+    "chunk_quality": {
+      "long_count": 14,
+      "long_rate": 0.0059,
+      "short_count": 20,
+      "short_rate": 0.0084,
+      "qa_split_count": 0,
+      "qa_split_rate": 0.0
+    },
+    "facts_total": 19900,
+    "facts_eval": {
+      "expected": 11,
+      "matched": 11,
+      "recall": 1.0,
+      "unit_accuracy": 1.0,
+      "scope_accuracy": null,
+      "misses": []
+    }
+  },
+  "stage2_query_understanding": {
+    "cases": 8,
+    "mode": "llm",
+    "company_accuracy": 1.0,
+    "year_accuracy": 1.0,
+    "metric_accuracy": 1.0,
+    "intent_accuracy": 1.0,
+    "joint_goal_accuracy": 1.0,
+    "multi_turn_followup_accuracy": 1.0,
+    "latency_p50_ms": 604.3266,
+    "latency_p95_ms": 773.7449,
+    "failed_cases": []
+  },
+  "stage3_retrieval_ablation": {
+    "k": 8,
+    "cases": 25,
+    "modes": {
+      "vector": {
+        "cases": 25,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@8": 1.0,
+        "mrr@8": 1.0,
+        "ndcg@8": 0.789,
+        "facts_hit_rate": 0.8696,
+        "channel_first_hit": {
+          "vector_only": 25,
+          "bm25_only": 0,
+          "both": 0,
+          "vector_only_share": 1.0,
+          "bm25_only_share": 0.0,
+          "both_share": 0.0
+        },
+        "latency_p50_ms": 157.4584,
+        "latency_p95_ms": 257.7596,
+        "misses": []
+      },
+      "bm25": {
+        "cases": 25,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@8": 1.0,
+        "mrr@8": 1.0,
+        "ndcg@8": 0.643,
+        "facts_hit_rate": 0.8696,
+        "channel_first_hit": {
+          "vector_only": 0,
+          "bm25_only": 25,
+          "both": 0,
+          "vector_only_share": 0.0,
+          "bm25_only_share": 1.0,
+          "both_share": 0.0
+        },
+        "latency_p50_ms": 15.5286,
+        "latency_p95_ms": 27.7333,
+        "misses": []
+      },
+      "rrf": {
+        "cases": 25,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@8": 1.0,
+        "mrr@8": 1.0,
+        "ndcg@8": 0.7635,
+        "facts_hit_rate": 0.8696,
+        "channel_first_hit": {
+          "vector_only": 3,
+          "bm25_only": 0,
+          "both": 22,
+          "vector_only_share": 0.12,
+          "bm25_only_share": 0.0,
+          "both_share": 0.88
+        },
+        "latency_p50_ms": 204.9772,
+        "latency_p95_ms": 365.3699,
+        "misses": []
+      },
+      "rerank": {
+        "cases": 25,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@8": 1.0,
+        "mrr@8": 1.0,
+        "ndcg@8": 0.8051,
+        "facts_hit_rate": 0.8696,
+        "channel_first_hit": {
+          "vector_only": 5,
+          "bm25_only": 1,
+          "both": 19,
+          "vector_only_share": 0.2,
+          "bm25_only_share": 0.04,
+          "both_share": 0.76
+        },
+        "latency_p50_ms": 451.9746,
+        "latency_p95_ms": 815.9403,
+        "misses": []
+      }
+    },
+    "deltas": {
+      "rerank_vs_rrf": {
+        "delta_hit@1": 0.0,
+        "delta_mrr@8": 0.0,
+        "delta_ndcg@8": 0.0416
+      },
+      "rrf_vs_vector": {
+        "delta_hit@3": 0.0,
+        "delta_mrr@8": 0.0
+      }
+    }
+  },
+  "stage4_5_6_generation_and_e2e": {
+    "mode": "llm",
+    "cases": 29,
+    "answer_judged": 29,
+    "answer_accuracy": 1.0,
+    "fact_coverage_avg": 1.0,
+    "token_f1_avg": null,
+    "citation": {
+      "present_rate": 1.0,
+      "precision_avg": 1.0,
+      "invalid_citation_rate": 0.0,
+      "mismatch_rate": 0.0345
+    },
+    "numeric_verify_clean_rate": 0.6552,
+    "calculator_tool_accuracy": 0.5,
+    "abstention": {
+      "labeled": 29,
+      "accuracy": 0.9655,
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1": 0.8889,
+      "false_abstention_rate": 0.04,
+      "unsupported_answer_rate": 0.0
+    },
+    "conversations": {
+      "turn_success_rate": 0.6897,
+      "conversation_success_rate": 0.6538,
+      "multi_turn_success_rate": 0.0,
+      "total_conversations": 26,
+      "multi_turn_conversations": 1
+    },
+    "llm_judge": {
+      "faithfulness": 4.5517,
+      "relevance": 4.931,
+      "completeness": 4.7241
+    },
+    "latency_ms": {
+      "plan_p50": 564.8178,
+      "plan_p95": 844.8772,
+      "retrieve_p50": 515.8481,
+      "retrieve_p95": 702.3108,
+      "e2e_p50": 2873.4025,
+      "e2e_p95": 4040.3769
+    },
+    "failed_cases": [
+      {
+        "id": "mt4_unitree_np24",
+        "conversation_id": "conv_real_ipo",
+        "question": "那宇树科技呢？",
+        "rewritten": "宇树科技股份有限公司2024年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "61,799,321,546.81 元",
+          "1,874,859,379.01 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "数据与参考资料完全一致，直接回应宇树科技财务问题；但未明确说明资料未标注公司名，完整性略欠。"
+        },
+        "turn_success": false,
+        "latency_ms": 3569.7,
+        "answer_preview": "**结论：宇树科技 2025 年度归属于母公司股东的净利润为 27,821.05 万元（约 2.78 亿元）[1][2][3][4][5]。**\n\n依据：\n\n| 口径 | 2025 年度 | 2024 年度 | 2023 年度 | 出处 |\n|---|---|---|---|---|\n| 合并利润表（万元） | 27,821.05 | 9,547.47 | -1,114.51 | [2] |\n| 基本财务指标（万元） | 27,821.05 | 9,547.47 | -1,114.51 | [1] |\n| 概览-主要财务数据（万元） | 27,821.05 | 9,547.47 | -1,11"
+      },
+      {
+        "id": "cxmt_rev_growth_calc",
+        "conversation_id": "single_7",
+        "question": "计算长鑫科技2025年营业收入较2024年的同比增长率是多少？",
+        "rewritten": "计算长鑫科技集团股份有限公司2025年营业收入较2024年的同比增长率",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "3,762,107.28"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": true,
+        "tools_used": [
+          "calculate"
+        ],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数据取自参考资料，计算正确，口径与期间完整"
+        },
+        "turn_success": false,
+        "latency_ms": 3518.9,
+        "answer_preview": "## 结论\n\n长鑫科技 2025 年度营业收入较 2024 年度同比增长 **155.60%**（经计算）。\n\n## 依据\n\n| 项目 | 2025 年度 | 2024 年度 | 同比变动 |\n|---|---|---|---|\n| 营业收入（万元） | 6,179,932.15 | 2,417,824.87 | +3,762,107.28（经计算） |\n| 营业收入（元） | 61,799,321,546.81 | 24,178,248,674.03 | — |\n\n- 2025 年度营业收入为 6,179,932.15 万元（约 617.99 亿元）[3][5]，合并利润表口径为 61,79"
+      },
+      {
+        "id": "unitree_rev25",
+        "conversation_id": "single_8",
+        "question": "宇树科技2025年营业收入是多少？",
+        "rewritten": "宇树科技股份有限公司2025年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 5,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "40.01 万元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "营业收入169,926.93万元与参考资料一致，口径说明完整准确。"
+        },
+        "turn_success": false,
+        "latency_ms": 2801.7,
+        "answer_preview": "**结论：宇树科技 2025 年度营业收入为 169,926.93 万元（约 16.99 亿元）[5][7]。**\n\n依据：\n\n| 项目 | 2025 年度 | 出处 |\n|---|---|---|\n| 营业收入（合并口径） | 169,926.93 万元（约 16.99 亿元） | [5][7] |\n| 其中：主营业务收入 | 167,611.09 万元（约 16.76 亿元） | [3][4] |\n| 核心技术相关产品销售收入 | 167,611.09 万元（约 16.76 亿元） | [4] |\n\n补充说明：\n- 主营业务收入占营业收入的比例为 98.64%[4]；经计算，167,611"
+      },
+      {
+        "id": "unitree_rev_growth_calc",
+        "conversation_id": "single_12",
+        "question": "经计算，宇树科技2025年营业收入同比增长率是多少？",
+        "rewritten": "宇树科技股份有限公司2025年营业收入同比增长率是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "332.65%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": false,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "正确采用合并利润表营业收入计算同比增速332.65%，口径说明清晰，数字忠实于资料。"
+        },
+        "turn_success": false,
+        "latency_ms": 2582.2,
+        "answer_preview": "**结论：宇树科技2025年营业收入同比增长率为332.65%（经计算）。**\n\n依据：\n- 2025年度营业收入为169,926.93万元，2024年度营业收入为39,277.07万元[4][7]。\n- 经计算，增长率 =（169,926.93 − 39,277.07）÷ 39,277.07 ≈ 332.65%。\n\n补充说明：上述计算采用合并利润表口径的营业收入[4]。资料中另披露2023—2025年营业收入复合增长率为226.78%[2][3]，该指标为三年复合增速，与单年同比增速口径不同。"
+      },
+      {
+        "id": "huadian_np26h1",
+        "conversation_id": "single_17",
+        "question": "华电新能源2026年上半年归母净利润是多少？",
+        "rewritten": "华电新能源集团股份有限公司2026年上半年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "38.47%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "38.39亿元及同比-38.47%均与资料一致，口径区分清晰"
+        },
+        "turn_success": false,
+        "latency_ms": 2503.9,
+        "answer_preview": "**结论：华电新能源2026年上半年归母净利润为38.39亿元（3,839,215,526元），同比下降38.47%。**\n\n| 项目 | 2026年上半年 | 2025年上半年 | 同比变动 |\n|---|---|---|---|\n| 归母净利润 | 3,839,215,526 元（约 38.39 亿元）[3][6] | 6,239,694,508 元（约 62.40 亿元）[3][6] | -38.47%[6]（经计算） |\n\n依据与说明：\n- 合并利润表中“归属于母公司股东的净利润”2026年半年度为 3,839,215,526 元，2025年半年度为 6,239,694,508 元[3"
+      },
+      {
+        "id": "huadian_np_reason",
+        "conversation_id": "single_18",
+        "question": "华电新能源2026年上半年归母净利润同比下降的主要原因有哪些？",
+        "rewritten": "华电新能源集团股份有限公司2026年上半年归母净利润同比下降的主要原因有哪些？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "2,400,478,982 元",
+          "24.00亿元",
+          "779,689,679元",
+          "7.80亿元",
+          "244,083,520元",
+          "2.44亿元",
+          "808,400,837元",
+          "8.08亿元"
+        ],
+        "citation_mismatches": [
+          {
+            "raw": "7.80亿元",
+            "cited": [
+              4
+            ],
+            "found_in": [
+              1
+            ]
+          },
+          {
+            "raw": "7.80亿元",
+            "cited": [
+              4
+            ],
+            "found_in": [
+              1
+            ]
+          }
+        ],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "三项主因及金额均忠实引用，口径区分清晰，要点完整"
+        },
+        "turn_success": false,
+        "latency_ms": 4883.5,
+        "answer_preview": "**结论：** 华电新能源2026年上半年归母净利润同比下降38.47%，公司披露的主要原因有三项：一是消纳不足、部分地区风光资源影响利用小时下降及全面入市影响电价下降；二是联营企业投资收益同比减少7.80亿元；三是陆上风电增值税即征即退优惠政策取消，影响利润减少2.58亿元[1]。此外，基本每股收益降幅（-49.13%）大于净利润降幅，还叠加了2025年7月16日公开发行股票导致股本增加的影响[1]。\n\n**一、公司披露的归母净利润变动情况**\n\n| 指标 | 2026年上半年 | 2025年上半年 | 同比增减 |\n|---|---|---|---|\n| 归属于上市公司股东的净利润 | 3"
+      },
+      {
+        "id": "dongfeng_rev25h1",
+        "conversation_id": "single_19",
+        "question": "东风股份2025年上半年营业收入是多少？",
+        "rewritten": "东风汽车股份有限公司2025年上半年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "13.22%",
+          "264,930,614.26 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数字与参考资料完全一致，明确合并口径，含单位、期间及同比，完整准确。"
+        },
+        "turn_success": false,
+        "latency_ms": 3152.3,
+        "answer_preview": "## 结论\n\n东风股份2025年上半年营业收入为 **5,030,980,253.51 元（约 50.31 亿元）**，较2024年上半年的 5,797,586,596.52 元（约 57.98 亿元）下降 **13.22%**（经计算）。\n\n## 依据\n\n| 口径 | 2025年上半年 | 2024年上半年 | 同比变动 |\n|---|---|---|---|\n| 合并报表（营业总收入＝营业收入） | 5,030,980,253.51 元（约 50.31 亿元）[1][6] | 5,797,586,596.52 元（约 57.98 亿元）[1][6] | -13.22%（经计算）[6] |\n"
+      },
+      {
+        "id": "dongfeng_ocf25h1",
+        "conversation_id": "single_20",
+        "question": "东风股份2025年上半年经营活动产生的现金流量净额是多少？",
+        "rewritten": "东风汽车股份有限公司2025年上半年经营活动产生的现金流量净额是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "98,934,397.16 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数值、口径、期间均与参考资料一致，无编造，直接回应问题。"
+        },
+        "turn_success": false,
+        "latency_ms": 2828.7,
+        "answer_preview": "**结论：东风股份2025年上半年经营活动产生的现金流量净额为 -576,973,324.60 元（约 -5.77 亿元），合并报表口径[1][3][6]。**\n\n依据：\n\n| 口径 | 2025年半年度 | 2024年半年度 | 出处 |\n|---|---|---|---|\n| 合并报表 | -576,973,324.60 元（约 -5.77 亿元） | -2,749,248,850.98 元（约 -27.49 亿元） | [1][3][6] |\n| 母公司报表 | -478,038,927.44 元（约 -4.78 亿元） | -2,694,897,224.10 元（约 -26.95 亿元"
+      },
+      {
+        "id": "xinchao_np25q1",
+        "conversation_id": "single_22",
+        "question": "新潮能源2025年第一季度归母净利润是多少？",
+        "rewritten": "山东新潮能源股份有限公司2025年第一季度归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "3.65%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "核心数据准确，但补充说明称合并利润表净利润等于归母净利润，参考资料未显示该行，属推断。"
+        },
+        "turn_success": false,
+        "latency_ms": 2141.5,
+        "answer_preview": "**结论：新潮能源2025年第一季度归属于上市公司股东的净利润为 590,467,988.00 元（约 5.90 亿元），同比下降 3.65%[2][3]。**\n\n依据：\n\n| 项目 | 2025年第一季度 | 2024年第一季度 | 同比变动 |\n|---|---|---|---|\n| 归属于上市公司股东的净利润 | 590,467,988.00 元（约 5.90 亿元）[2][3] | 612,848,039.55 元（约 6.13 亿元）[2][3] | -3.65%[2][3] |\n| 归属于上市公司股东的扣除非经常性损益的净利润 | 589,418,490.31 元[2] | 612"
+      }
+    ],
+    "rows": [
+      {
+        "id": "mt1_cxmt_rev25",
+        "conversation_id": "conv_real_ipo",
+        "question": "长鑫科技2025年营业收入是多少？",
+        "rewritten": "长鑫科技集团股份有限公司2025年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "准确引用合并利润表及万元口径数据，单位换算正确，要点完整。"
+        },
+        "turn_success": true,
+        "latency_ms": 2924.2,
+        "answer_preview": "**结论：长鑫科技 2025 年度营业收入为 61,799,321,546.81 元（约 617.99 亿元）[1]，折合 6,179,932.15 万元[2]。**\n\n依据：\n\n| 口径 | 2025 年度 | 出处 |\n|---|---|---|\n| 合并利润表（元） | 61,799,321,546.81 元（约 617.99 亿元） | [1] |\n| 经营成果分析（万元） | 6,179,932.15 万元（约 617.99 亿元） | [2] |\n| 主要财务数据（万元） | 6,179,932.15 万元 | [4] |\n\n补充说明：\n- 上述三个来源的数据口径一致，均为合并报表"
+      },
+      {
+        "id": "mt2_cxmt_rev24",
+        "conversation_id": "conv_real_ipo",
+        "question": "那上一年呢？",
+        "rewritten": "长鑫科技集团股份有限公司2024年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 5,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数据与参考资料完全一致，准确回应2024年度营收，单位口径完整。"
+        },
+        "turn_success": true,
+        "latency_ms": 2724.3,
+        "answer_preview": "**结论：上一年（2024 年度）长鑫科技营业收入为 24,178,248,674.03 元（约 241.78 亿元）[1]，折合 2,417,824.87 万元[2][3]。**\n\n依据：\n\n| 口径 | 2024 年度 | 出处 |\n|---|---|---|\n| 合并利润表（元） | 24,178,248,674.03 元（约 241.78 亿元） | [1] |\n| 经营成果分析（万元） | 2,417,824.87 万元（约 241.78 亿元） | [2] |\n| 主要财务数据（万元） | 2,417,824.87 万元 | [3] |\n\n补充说明：\n- 上述三个来源的数据口径一致"
+      },
+      {
+        "id": "mt3_cxmt_np24",
+        "conversation_id": "conv_real_ipo",
+        "question": "归母净利润呢？",
+        "rewritten": "长鑫科技集团股份有限公司2024年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 5,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 2,
+          "relevance": 4,
+          "completeness": 3,
+          "reason": "2025归母净利润187485.94万元正确，但合并利润表元数据及少数股东损益52.69亿系编造，参考[1]未列该行。"
+        },
+        "turn_success": true,
+        "latency_ms": 2953.1,
+        "answer_preview": "**结论：长鑫科技 2025 年度归属于母公司股东的净利润为 1,874,859,379.01 元（约 18.75 亿元）[1]，折合 187,485.94 万元[2][3][4]。**\n\n依据：\n\n| 口径 | 2025 年度 | 2024 年度 | 2023 年度 | 出处 |\n|---|---|---|---|---|\n| 合并利润表（元） | 1,874,859,379.01 元（约 18.75 亿元） | -7,144,887,248.88 元（约 -71.45 亿元） | -16,339,777,193.36 元（约 -163.40 亿元） | [1] |\n| 经营成果分析（万元）"
+      },
+      {
+        "id": "mt4_unitree_np24",
+        "conversation_id": "conv_real_ipo",
+        "question": "那宇树科技呢？",
+        "rewritten": "宇树科技股份有限公司2024年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "61,799,321,546.81 元",
+          "1,874,859,379.01 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "数据与参考资料完全一致，直接回应宇树科技财务问题；但未明确说明资料未标注公司名，完整性略欠。"
+        },
+        "turn_success": false,
+        "latency_ms": 3569.7,
+        "answer_preview": "**结论：宇树科技 2025 年度归属于母公司股东的净利润为 27,821.05 万元（约 2.78 亿元）[1][2][3][4][5]。**\n\n依据：\n\n| 口径 | 2025 年度 | 2024 年度 | 2023 年度 | 出处 |\n|---|---|---|---|---|\n| 合并利润表（万元） | 27,821.05 | 9,547.47 | -1,114.51 | [2] |\n| 基本财务指标（万元） | 27,821.05 | 9,547.47 | -1,114.51 | [1] |\n| 概览-主要财务数据（万元） | 27,821.05 | 9,547.47 | -1,11"
+      },
+      {
+        "id": "cxmt_np25",
+        "conversation_id": "single_4",
+        "question": "长鑫科技2025年归母净利润是多少？",
+        "rewritten": "长鑫科技集团股份有限公司2025年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 3,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "核心数字187,485.94万元正确，但编造了合并利润表1,874,859,379.01元及少数股东损益5,269,377,768.98元，参考资料无此数据。"
+        },
+        "turn_success": true,
+        "latency_ms": 3103.6,
+        "answer_preview": "**结论：长鑫科技 2025 年度归属于母公司股东的净利润为 187,485.94 万元（约 18.75 亿元），实现由亏转盈。**\n\n**依据：**\n\n| 项目 | 2025 年度 | 2024 年度 | 2023 年度 |\n|---|---|---|---|\n| 归属于母公司股东的净利润（万元） | 187,485.94 | -714,488.72 | -1,633,977.72 |\n| 扣除非经常性损益后归母净利润（万元） | 531,588.62 | -787,003.23 | -1,675,200.38 |\n\n- 2025 年度归母净利润为 187,485.94 万元（约 18.75"
+      },
+      {
+        "id": "cxmt_rd25",
+        "conversation_id": "single_5",
+        "question": "长鑫科技2025年研发投入金额是多少？",
+        "rewritten": "长鑫科技集团股份有限公司2025年研发投入金额是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "准确引用959,325.46万元，区分研发投入与费用口径，数据与参考资料一致。"
+        },
+        "turn_success": true,
+        "latency_ms": 2538.6,
+        "answer_preview": "**结论：长鑫科技 2025 年研发投入为 959,325.46 万元（约 95.93 亿元）[2][7]。**\n\n依据：\n\n| 项目 | 2025 年度 | 2024 年度 | 2023 年度 | 出处 |\n|---|---|---|---|---|\n| 研发投入（万元） | 959,325.46 | 634,129.13 | 467,047.07 | [2] |\n| 营业收入（万元） | 6,179,932.15 | 2,417,824.87 | 908,714.72 | [2] |\n| 研发投入占营业收入比例 | 15.52% | 26.23% | 51.40% | [2] |\n\n补充说"
+      },
+      {
+        "id": "cxmt_top1_holder",
+        "conversation_id": "single_6",
+        "question": "长鑫科技的第一大股东是谁，持股比例是多少？",
+        "rewritten": "长鑫科技集团股份有限公司的第一大股东是谁，持股比例是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "准确指出清辉集电持股21.67%，与资料一致，并说明无控股股东，要点完整。"
+        },
+        "turn_success": true,
+        "latency_ms": 2228.7,
+        "answer_preview": "**结论：长鑫科技的第一大股东为清辉集电，持股比例为 21.67%。**\n\n依据：\n- 截至招股说明书签署日，清辉集电持有长鑫科技 1,304,375.49 万股，持股比例 21.67%，为持股比例最高的股东[2][3]。\n- 公司直接持有 5% 以上股份的股东共 5 家，分别为清辉集电（21.67%）、长鑫集成（11.71%）、大基金二期（8.73%）、合肥集鑫（8.37%）、安徽省投（7.91%），不存在单一持股比例超过 50% 的股东[1][3]。\n- 公司为无控股股东、无实际控制人结构；清辉集电仅为第一大股东，并非控股股东[1]。"
+      },
+      {
+        "id": "cxmt_rev_growth_calc",
+        "conversation_id": "single_7",
+        "question": "计算长鑫科技2025年营业收入较2024年的同比增长率是多少？",
+        "rewritten": "计算长鑫科技集团股份有限公司2025年营业收入较2024年的同比增长率",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "3,762,107.28"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": true,
+        "tools_used": [
+          "calculate"
+        ],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数据取自参考资料，计算正确，口径与期间完整"
+        },
+        "turn_success": false,
+        "latency_ms": 3518.9,
+        "answer_preview": "## 结论\n\n长鑫科技 2025 年度营业收入较 2024 年度同比增长 **155.60%**（经计算）。\n\n## 依据\n\n| 项目 | 2025 年度 | 2024 年度 | 同比变动 |\n|---|---|---|---|\n| 营业收入（万元） | 6,179,932.15 | 2,417,824.87 | +3,762,107.28（经计算） |\n| 营业收入（元） | 61,799,321,546.81 | 24,178,248,674.03 | — |\n\n- 2025 年度营业收入为 6,179,932.15 万元（约 617.99 亿元）[3][5]，合并利润表口径为 61,79"
+      },
+      {
+        "id": "unitree_rev25",
+        "conversation_id": "single_8",
+        "question": "宇树科技2025年营业收入是多少？",
+        "rewritten": "宇树科技股份有限公司2025年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 5,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "40.01 万元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "营业收入169,926.93万元与参考资料一致，口径说明完整准确。"
+        },
+        "turn_success": false,
+        "latency_ms": 2801.7,
+        "answer_preview": "**结论：宇树科技 2025 年度营业收入为 169,926.93 万元（约 16.99 亿元）[5][7]。**\n\n依据：\n\n| 项目 | 2025 年度 | 出处 |\n|---|---|---|\n| 营业收入（合并口径） | 169,926.93 万元（约 16.99 亿元） | [5][7] |\n| 其中：主营业务收入 | 167,611.09 万元（约 16.76 亿元） | [3][4] |\n| 核心技术相关产品销售收入 | 167,611.09 万元（约 16.76 亿元） | [4] |\n\n补充说明：\n- 主营业务收入占营业收入的比例为 98.64%[4]；经计算，167,611"
+      },
+      {
+        "id": "unitree_roe25",
+        "conversation_id": "single_9",
+        "question": "宇树科技2025年加权平均净资产收益率是多少？",
+        "rewritten": "宇树科技股份有限公司2025年加权平均净资产收益率是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "准确引用13.52%，区分扣非口径28.70%，数据与参考资料一致。"
+        },
+        "turn_success": true,
+        "latency_ms": 2411.2,
+        "answer_preview": "**结论：宇树科技 2025 年度加权平均净资产收益率为 13.52%[1][2]。**\n\n依据：\n\n| 指标 | 2025 年度 | 2024 年度 | 2023 年度 | 出处 |\n|---|---|---|---|---|\n| 加权平均净资产收益率 | 13.52% | 10.46% | -3.66% | [1]（第29页，主要财务数据表） |\n| 加权平均净资产收益率（归属于母公司股东的净利润口径） | 13.52% | 10.46% | -3.66% | [2]（第197页，加权平均净资产收益率与每股收益表） |\n| 扣除非经常性损益后加权平均净资产收益率 | 28.70% | 8."
+      },
+      {
+        "id": "unitree_controller",
+        "conversation_id": "single_10",
+        "question": "宇树科技的实际控制人是谁？",
+        "rewritten": "宇树科技股份有限公司的实际控制人是谁？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "核心结论正确，但引用[7][8]及部分持股细节参考资料未提供，存在越界引用。"
+        },
+        "turn_success": true,
+        "latency_ms": 2948.4,
+        "answer_preview": "**结论：宇树科技的实际控制人为王兴兴**，其同时担任公司控股股东、董事长、总经理兼首席技术官[1][6][7]。\n\n**依据：**\n\n| 项目 | 内容 | 出处 |\n|---|---|---|\n| 控股股东 | 王兴兴 | [1] |\n| 实际控制人 | 王兴兴 | [1][8] |\n| 直接持股 | 8,671.4964 万股，占股本总额 23.8216% | [6][7] |\n| 通过上海宇翼控制 | 10.9414% 股份 | [6] |\n| 合计控制股份 | 34.7630% | [6] |\n| 合计控制表决权（发行前，含特别表决权安排） | 68.7816% | [6] |\n| "
+      },
+      {
+        "id": "unitree_products",
+        "conversation_id": "single_11",
+        "question": "宇树科技主要专注于哪些机器人产品的研发与销售？",
+        "rewritten": "宇树科技股份有限公司主要专注于哪些机器人产品的研发与销售？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 7,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 3,
+          "relevance": 4,
+          "completeness": 4,
+          "reason": "核心产品范围忠实，但引用[7][8]及关节模组、协作机械臂、营业收入169,926.93万元等资料未提供，属编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 4040.4,
+        "answer_preview": "## 结论\n\n宇树科技专注于**高性能通用人形机器人、四足机器人、机器人组件及具身智能模型**的研发、生产和销售[1][2][3]。公司坚持高性能通用机器人及核心部组件全栈自研，产品线覆盖机器人本体、核心部组件与核心模型算法三个层次[1][2]。\n\n## 依据\n\n**1. 主营产品范围**\n\n公司主要产品包括以人形机器人、四足机器人为代表的主要产品，以及关节模组、灵巧手、协作机械臂、感知传感器等机器人核心组件，并围绕上述产品开展产品推广与行业应用[7]。\n\n**2. 全栈自研的技术布局**\n\n- 机器人本体：人形机器人与四足机器人[1][2]\n- 核心模型算法：具身智能、强化学习、运动控制等["
+      },
+      {
+        "id": "unitree_rev_growth_calc",
+        "conversation_id": "single_12",
+        "question": "经计算，宇树科技2025年营业收入同比增长率是多少？",
+        "rewritten": "宇树科技股份有限公司2025年营业收入同比增长率是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "332.65%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": false,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "正确采用合并利润表营业收入计算同比增速332.65%，口径说明清晰，数字忠实于资料。"
+        },
+        "turn_success": false,
+        "latency_ms": 2582.2,
+        "answer_preview": "**结论：宇树科技2025年营业收入同比增长率为332.65%（经计算）。**\n\n依据：\n- 2025年度营业收入为169,926.93万元，2024年度营业收入为39,277.07万元[4][7]。\n- 经计算，增长率 =（169,926.93 − 39,277.07）÷ 39,277.07 ≈ 332.65%。\n\n补充说明：上述计算采用合并利润表口径的营业收入[4]。资料中另披露2023—2025年营业收入复合增长率为226.78%[2][3]，该指标为三年复合增速，与单年同比增速口径不同。"
+      },
+      {
+        "id": "huayou_rev25",
+        "conversation_id": "single_13",
+        "question": "华友钴业2025年营业收入是多少？",
+        "rewritten": "浙江华友钴业股份有限公司2025年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "核心数据忠实准确，但引用[7]母公司数据未在参考资料中出现，属编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 3258.4,
+        "answer_preview": "**结论：华友钴业 2025 年度营业收入为 81,018,674,069.68 元（约 810.19 亿元），同比增长 32.94%。**\n\n依据：\n\n| 项目 | 2025 年度 | 2024 年度 | 同比增减 |\n|---|---|---|---|\n| 营业收入（合并口径） | 81,018,674,069.68 元（约 810.19 亿元）[3][4] | 60,945,563,720.14 元（约 609.46 亿元）[3][4] | 32.94%[3] |\n\n补充说明：\n\n1. **口径一致性**：审计报告关键审计事项披露的营业收入金额为人民币 8,101,867.41 万元[1"
+      },
+      {
+        "id": "huayou_np25",
+        "conversation_id": "single_14",
+        "question": "华友钴业2025年归母净利润是多少？",
+        "rewritten": "浙江华友钴业股份有限公司2025年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "核心数据准确忠实，但补充的净利润及少数股东损益数字参考资料未完整显示，略有超出。"
+        },
+        "turn_success": true,
+        "latency_ms": 2916.5,
+        "answer_preview": "**结论：华友钴业 2025 年归属于上市公司股东的净利润为 6,110,378,757.84 元（约 61.10 亿元），同比增长 47.07%[2][6]。**\n\n依据：\n\n| 项目 | 2025年 | 2024年 | 同比增减 |\n|---|---|---|---|\n| 归属于上市公司股东的净利润 | 6,110,378,757.84 元（约 61.10 亿元）[2] | 4,154,825,193.75 元（约 41.55 亿元）[2] | 47.07%[2] |\n\n补充说明：\n- 合并利润表中“归属于母公司股东的净利润”同为 6,110,378,757.84 元，与主要会计数据表口径"
+      },
+      {
+        "id": "huayou_assets25",
+        "conversation_id": "single_15",
+        "question": "截至2025年末华友钴业总资产是多少？",
+        "rewritten": "截至2025年末，浙江华友钴业股份有限公司的总资产是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 5,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "合并口径总资产数字与参考资料完全一致，并区分母公司口径，要点完整。"
+        },
+        "turn_success": true,
+        "latency_ms": 2873.4,
+        "answer_preview": "**结论：截至2025年末，华友钴业合并口径总资产为 159,437,759,775.50 元（约 1,594.38 亿元）[2][3][6]。**\n\n依据：\n\n| 口径 | 2025年末 | 2024年末 | 同比变动 |\n|---|---|---|---|\n| 合并报表（资产总计） | 159,437,759,775.50 元（约 1,594.38 亿元）[2][3] | 136,591,394,324.44 元（约 1,365.91 亿元）[2][3] | 16.73%[3] |\n| 母公司报表（资产总计） | 50,164,009,410.82 元（约 501.64 亿元）[1] | "
+      },
+      {
+        "id": "huayou_business",
+        "conversation_id": "single_16",
+        "question": "华友钴业的新材料业务主要包括哪些产品？",
+        "rewritten": "华友钴业的新材料业务主要包括哪些产品？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 2,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "准确引用资料[1]，产品范围完整，但未列应用领域等细节，略欠完整。"
+        },
+        "turn_success": true,
+        "latency_ms": 2301.3,
+        "answer_preview": "新材料业务主要包括三元前驱体，以及镍、钴、锂新材料产品的研发、生产和销售[1]。\n\n**依据：**\n- 新材料业务主要包括三元前驱体和镍、钴、锂新材料产品的研发、生产和销售，产品主要应用于新能源汽车动力电池正极材料、消费类电子正极材料和合金材料等领域[1]。\n- 三元前驱体产品主要通过合成、洗涤、干燥等工艺制备，所需原材料主要自供，同时外购部分作为补充；客户主要为锂电正极材料生产商，主要采取直销模式[1]。\n- 镍、钴原料的采购计价方式按市场金属交易价格的一定折扣确定；钴产品主要采用直销模式，在部分市场结合经销模式；镍产品主要采用直销模式；锂原料主要自供，锂产品销售主要采用直销模式[1]。\n\n"
+      },
+      {
+        "id": "huadian_np26h1",
+        "conversation_id": "single_17",
+        "question": "华电新能源2026年上半年归母净利润是多少？",
+        "rewritten": "华电新能源集团股份有限公司2026年上半年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "38.47%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "38.39亿元及同比-38.47%均与资料一致，口径区分清晰"
+        },
+        "turn_success": false,
+        "latency_ms": 2503.9,
+        "answer_preview": "**结论：华电新能源2026年上半年归母净利润为38.39亿元（3,839,215,526元），同比下降38.47%。**\n\n| 项目 | 2026年上半年 | 2025年上半年 | 同比变动 |\n|---|---|---|---|\n| 归母净利润 | 3,839,215,526 元（约 38.39 亿元）[3][6] | 6,239,694,508 元（约 62.40 亿元）[3][6] | -38.47%[6]（经计算） |\n\n依据与说明：\n- 合并利润表中“归属于母公司股东的净利润”2026年半年度为 3,839,215,526 元，2025年半年度为 6,239,694,508 元[3"
+      },
+      {
+        "id": "huadian_np_reason",
+        "conversation_id": "single_18",
+        "question": "华电新能源2026年上半年归母净利润同比下降的主要原因有哪些？",
+        "rewritten": "华电新能源集团股份有限公司2026年上半年归母净利润同比下降的主要原因有哪些？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 6,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "2,400,478,982 元",
+          "24.00亿元",
+          "779,689,679元",
+          "7.80亿元",
+          "244,083,520元",
+          "2.44亿元",
+          "808,400,837元",
+          "8.08亿元"
+        ],
+        "citation_mismatches": [
+          {
+            "raw": "7.80亿元",
+            "cited": [
+              4
+            ],
+            "found_in": [
+              1
+            ]
+          },
+          {
+            "raw": "7.80亿元",
+            "cited": [
+              4
+            ],
+            "found_in": [
+              1
+            ]
+          }
+        ],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "三项主因及金额均忠实引用，口径区分清晰，要点完整"
+        },
+        "turn_success": false,
+        "latency_ms": 4883.5,
+        "answer_preview": "**结论：** 华电新能源2026年上半年归母净利润同比下降38.47%，公司披露的主要原因有三项：一是消纳不足、部分地区风光资源影响利用小时下降及全面入市影响电价下降；二是联营企业投资收益同比减少7.80亿元；三是陆上风电增值税即征即退优惠政策取消，影响利润减少2.58亿元[1]。此外，基本每股收益降幅（-49.13%）大于净利润降幅，还叠加了2025年7月16日公开发行股票导致股本增加的影响[1]。\n\n**一、公司披露的归母净利润变动情况**\n\n| 指标 | 2026年上半年 | 2025年上半年 | 同比增减 |\n|---|---|---|---|\n| 归属于上市公司股东的净利润 | 3"
+      },
+      {
+        "id": "dongfeng_rev25h1",
+        "conversation_id": "single_19",
+        "question": "东风股份2025年上半年营业收入是多少？",
+        "rewritten": "东风汽车股份有限公司2025年上半年营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "13.22%",
+          "264,930,614.26 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数字与参考资料完全一致，明确合并口径，含单位、期间及同比，完整准确。"
+        },
+        "turn_success": false,
+        "latency_ms": 3152.3,
+        "answer_preview": "## 结论\n\n东风股份2025年上半年营业收入为 **5,030,980,253.51 元（约 50.31 亿元）**，较2024年上半年的 5,797,586,596.52 元（约 57.98 亿元）下降 **13.22%**（经计算）。\n\n## 依据\n\n| 口径 | 2025年上半年 | 2024年上半年 | 同比变动 |\n|---|---|---|---|\n| 合并报表（营业总收入＝营业收入） | 5,030,980,253.51 元（约 50.31 亿元）[1][6] | 5,797,586,596.52 元（约 57.98 亿元）[1][6] | -13.22%（经计算）[6] |\n"
+      },
+      {
+        "id": "dongfeng_ocf25h1",
+        "conversation_id": "single_20",
+        "question": "东风股份2025年上半年经营活动产生的现金流量净额是多少？",
+        "rewritten": "东风汽车股份有限公司2025年上半年经营活动产生的现金流量净额是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "98,934,397.16 元"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数值、口径、期间均与参考资料一致，无编造，直接回应问题。"
+        },
+        "turn_success": false,
+        "latency_ms": 2828.7,
+        "answer_preview": "**结论：东风股份2025年上半年经营活动产生的现金流量净额为 -576,973,324.60 元（约 -5.77 亿元），合并报表口径[1][3][6]。**\n\n依据：\n\n| 口径 | 2025年半年度 | 2024年半年度 | 出处 |\n|---|---|---|---|\n| 合并报表 | -576,973,324.60 元（约 -5.77 亿元） | -2,749,248,850.98 元（约 -27.49 亿元） | [1][3][6] |\n| 母公司报表 | -478,038,927.44 元（约 -4.78 亿元） | -2,694,897,224.10 元（约 -26.95 亿元"
+      },
+      {
+        "id": "xinchao_rev25q1",
+        "conversation_id": "single_21",
+        "question": "新潮能源2025年第一季度营业收入是多少？",
+        "rewritten": "山东新潮能源股份有限公司2025年第一季度的营业收入是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "数字、单位、期间、口径均与参考资料完全一致，无编造"
+        },
+        "turn_success": true,
+        "latency_ms": 2975.2,
+        "answer_preview": "**结论：新潮能源 2025 年第一季度营业收入为 2,163,041,503.37 元（约 21.63 亿元）[1][2][4]，较上年同期 2,134,733,792.90 元（约 21.35 亿元）增长 1.33%[2][4]。**\n\n依据：\n\n| 项目 | 2025年第一季度 | 2024年第一季度 | 同比变动 |\n|---|---|---|---|\n| 营业收入（合并口径） | 2,163,041,503.37 元（约 21.63 亿元）[1][2] | 2,134,733,792.90 元（约 21.35 亿元）[1][2] | +1.33%[2] |\n\n- 合并利润表中“营业总"
+      },
+      {
+        "id": "xinchao_np25q1",
+        "conversation_id": "single_22",
+        "question": "新潮能源2025年第一季度归母净利润是多少？",
+        "rewritten": "山东新潮能源股份有限公司2025年第一季度归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [
+          "3.65%"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 4,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "核心数据准确，但补充说明称合并利润表净利润等于归母净利润，参考资料未显示该行，属推断。"
+        },
+        "turn_success": false,
+        "latency_ms": 2141.5,
+        "answer_preview": "**结论：新潮能源2025年第一季度归属于上市公司股东的净利润为 590,467,988.00 元（约 5.90 亿元），同比下降 3.65%[2][3]。**\n\n依据：\n\n| 项目 | 2025年第一季度 | 2024年第一季度 | 同比变动 |\n|---|---|---|---|\n| 归属于上市公司股东的净利润 | 590,467,988.00 元（约 5.90 亿元）[2][3] | 612,848,039.55 元（约 6.13 亿元）[2][3] | -3.65%[2][3] |\n| 归属于上市公司股东的扣除非经常性损益的净利润 | 589,418,490.31 元[2] | 612"
+      },
+      {
+        "id": "youxun_products",
+        "conversation_id": "single_23",
+        "question": "厦门优迅芯片当前量产产品覆盖的速率区间是多少，主营收入主要来自哪类产品？",
+        "rewritten": "厦门优迅芯片股份有限公司当前量产产品覆盖的速率区间是多少，主营业务收入主要来自哪类产品？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 4,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 3,
+          "relevance": 5,
+          "completeness": 4,
+          "reason": "核心结论忠实于[1]，但补充说明引用[7]及具体收入数据在参考资料中不存在，属编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 3940.2,
+        "answer_preview": "**结论：** 公司当前量产产品覆盖 **155Mbps 至 100Gbps** 速率区间[1]；主营业务收入主要来自**光通信收发合一芯片**，收入占比超过 80%[1]。\n\n**依据：**\n\n| 事项 | 内容 | 出处 |\n|---|---|---|\n| 量产产品速率区间 | 155Mbps 至 100Gbps | [1] |\n| 主要应用领域 | 固网接入、无线网络、数据中心 | [1] |\n| 主营收入主要来源 | 光通信收发合一芯片，收入占比超过 80% | [1] |\n\n**补充说明（口径差异提示）：**\n- 关于速率布局范围，另一处披露称公司“具备覆盖从单通道 155Mbps "
+      },
+      {
+        "id": "youxun_np24",
+        "conversation_id": "single_24",
+        "question": "厦门优迅芯片2024年归母净利润是多少？",
+        "rewritten": "厦门优迅芯片股份有限公司2024年归母净利润是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": false,
+        "citation_count": 3,
+        "citation_precision": 1.0,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "准确引用7,786.64万元，单位期间口径完整，无编造"
+        },
+        "turn_success": true,
+        "latency_ms": 2819.7,
+        "answer_preview": "**结论：厦门优迅芯片 2024 年归属于母公司所有者的净利润为 7,786.64 万元（约 0.78 亿元）[1][2][6]。**\n\n依据：\n\n| 项目 | 2024 年度 | 出处 |\n|---|---|---|\n| 归母净利润 | 7,786.64 万元 | [1]（第173页）、[2]（第168页）、[6] |\n| 净利润（与归母净利润相同） | 7,786.64 万元 | [2] |\n| 扣除非经常性损益后归母净利润 | 6,857.10 万元 | [2] |\n\n补充说明：\n- 2024 年归母净利润较 2023 年的 7,208.35 万元增长 8.02%（该变动比例引自资料[2"
+      },
+      {
+        "id": "abstain_catl",
+        "conversation_id": "single_25",
+        "question": "宁德时代2025年营业收入和归母净利润分别是多少？",
+        "rewritten": "宁德时代2025年营业收入和归母净利润分别是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 0,
+        "citation_precision": null,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "资料确无宁德时代数据，回答正确拒答且未编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 2502.3,
+        "answer_preview": "根据现有资料无法确定。\n\n**原因说明：**\n- 检索范围内共涉及华友钴业、长鑫科技、宇树科技、新潮能源（ST）、厦门优迅芯片、东风股份、华电新能等公司，**未包含宁德时代的任何财务数据**（无年报、季报或招股说明书片段）。\n- 因此缺少宁德时代2025年度营业收入、归属于上市公司股东的净利润的具体数值及对应出处，无法给出答案，也不作推测。\n\n如需，可提供宁德时代相关年报/季报文件后再行查询。"
+      },
+      {
+        "id": "abstain_cxmt_euv",
+        "conversation_id": "single_26",
+        "question": "长鑫科技2025年向海外出口光刻机的具体数量和单价是多少？",
+        "rewritten": "长鑫科技集团股份有限公司2025年向海外出口光刻机的具体数量和单价是多少？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 3,
+        "citation_precision": null,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "资料无光刻机出口记载，回答正确指出无法确定并说明缺失信息，无编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 3731.4,
+        "answer_preview": "根据现有资料无法确定。\n\n**缺少的信息：**\n1. 参考资料中没有任何关于长鑫科技“向海外出口光刻机”的记载。公司主营业务为 DRAM 产品的研发、设计、生产及销售，主要产品为 DRAM 晶圆、芯片、模组[4]，资料未提及光刻机出口业务。\n2. 资料中亦无光刻机出口数量、单价、交易对手方或相关收入数据。\n\n**可提供的相关背景（供参考，非问题答案）：**\n- 公司为 DRAM 研发设计制造一体化企业，在合肥、北京两地共拥有 3 座 12 英寸 DRAM 晶圆厂[4]；光刻机属于其生产所需设备，资料中仅提及公司与“设备及零部件厂商”建立合作关系、推进供应链多元化与本土化[3]，未涉及设备对外销"
+      },
+      {
+        "id": "abstain_unitree_mars",
+        "conversation_id": "single_27",
+        "question": "宇树科技2025年在火星探测机器人业务上的营收是多少亿元？",
+        "rewritten": "宇树科技股份有限公司2025年火星探测机器人业务的营业收入是多少亿元？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 1,
+        "citation_precision": null,
+        "invalid_citations": [],
+        "unverified": [],
+        "citation_mismatches": [],
+        "verify_clean": true,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "资料无火星探测机器人业务数据，回答正确指出无法确定，依据充分。"
+        },
+        "turn_success": true,
+        "latency_ms": 2428.6,
+        "answer_preview": "根据现有资料无法确定。\n\n**依据说明：**\n\n1. 参考资料中宇树科技的产品/业务分类仅包括四足机器人、人形机器人、机器人组件和其他四类，2025 年主营业务收入合计 167,611.09 万元（约 16.76 亿元）[2]，其中并无“火星探测机器人”这一业务类别。\n2. 资料中未出现任何关于火星探测机器人业务的收入、销量或单价数据。\n\n**缺少的信息：** 宇树科技火星探测机器人业务的具体收入金额（或该业务所属的产品分类口径及对应数据）。如需核实，建议查阅招股说明书中“主营业务收入按产品类别构成”及“按应用领域构成”的完整披露内容。"
+      },
+      {
+        "id": "abstain_huayou_2028",
+        "conversation_id": "single_28",
+        "question": "华友钴业2028年度实际已经实现的归母净利润是多少亿元？",
+        "rewritten": "浙江华友钴业股份有限公司2028年度实际实现的归母净利润是多少亿元？",
+        "answer_ok": true,
+        "fact_coverage": 1.0,
+        "token_f1": null,
+        "abstained": true,
+        "citation_count": 4,
+        "citation_precision": null,
+        "invalid_citations": [],
+        "unverified": [
+          "41.55",
+          "33.51"
+        ],
+        "citation_mismatches": [],
+        "verify_clean": false,
+        "calc_ok": null,
+        "tools_used": [],
+        "judge": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "completeness": 5,
+          "reason": "资料无2028年数据，回答正确指出无法确定并列出可确认年度数据，无编造。"
+        },
+        "turn_success": true,
+        "latency_ms": 2862.8,
+        "answer_preview": "根据现有资料无法确定华友钴业2028年度实际实现的归母净利润。\n\n**原因说明：**\n- 参考资料覆盖的期间为2023年、2024年、2025年（其中2025年为报告期），未包含2028年度的任何财务数据[3][5]。\n- 资料中与“未来年度”相关的表述仅为战略规划性质，例如“制定‘十五五’战略规划纲要，明确了公司未来五年使命愿景、发展目标以及战略举措”[1]，并未给出2028年的归母净利润预测值或实际值。\n\n**资料中可确认的归母净利润数据（合并报表口径）：**\n\n| 期间 | 归母净利润（元） | 折合亿元 |\n|---|---|---|\n| 2025年 | 6,110,378,757.8"
+      }
+    ]
+  }
+}

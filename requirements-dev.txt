@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+# 仅 scripts/make_sample_docs.py 生成样例图表时需要
+matplotlib>=3.8

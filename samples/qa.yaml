@@ -1,0 +1,120 @@
+# 样例文档评测集（数据均为虚构，与 scripts/make_sample_docs.py 生成的文档对应）。
+# doc: 期望命中的文件名片段；pages: 期望命中的页码（任一即可，可省略）
+# any: 答案包含其中任一字符串即算正确；all: 需全部包含
+# llm_only: 仅在接入大模型时评测答案（离线摘录式回答不具备该能力），检索仍评测
+- id: rev_2025
+  question: 2025年营业收入是多少？
+  doc: 年度报告
+  pages: [3, 4]
+  any: ['38.57', '385,674.23', '3,856,742,315.62']
+- id: np_growth
+  question: 2025年归母净利润同比增长了多少？
+  doc: 年度报告
+  pages: [3, 4]
+  any: ['27.69']
+- id: ocf_2025
+  question: 2025年经营活动产生的现金流量净额是多少？
+  doc: 年度报告
+  pages: [3]
+  any: ['6.23', '62,345.68', '623,456,789.01']
+- id: total_assets
+  question: 截至2025年末公司总资产是多少？
+  doc: 年度报告
+  pages: [3, 5, 6]
+  any: ['72.35', '723,456.79', '7,234,567,890.12']
+- id: rd_ratio
+  question: 研发投入占营业收入的比例是多少？
+  doc: 年度报告
+  pages: [3, 4]
+  any: ['15.23']
+- id: roe
+  question: 2025年加权平均净资产收益率是多少？
+  doc: 年度报告
+  pages: [3]
+  any: ['11.97']
+- id: software_margin
+  question: 工业软件业务的毛利率是多少？
+  doc: 年度报告
+  pages: [4, 5]
+  any: ['74.40', '74.4']
+- id: dividend_plan
+  question: 公司2025年度的利润分配预案是什么？
+  doc: 年度报告
+  pages: [3]
+  any: ['3.80', '3.8']
+- id: controller_scanned
+  question: 公司控股股东是谁，持股比例是多少？
+  doc: 年度报告
+  pages: [7]
+  any: ['35.62']
+- id: board_scanned
+  question: 报告期内公司召开了几次董事会，审议通过多少项议案？
+  doc: 年度报告
+  pages: [7]
+  any: ['48']
+- id: top5_customers
+  question: 前五名客户销售额合计占营业收入的比例是多少？
+  doc: 年度报告
+  pages: [8]
+  any: ['46.85']
+- id: overseas
+  question: 海外业务收入占营业收入的比例是多少？
+  doc: 年度报告
+  pages: [8]
+  any: ['21.40', '21.4']
+- id: risks
+  question: 公司面临哪些主要风险？
+  doc: 年度报告
+  pages: [8]
+  all: ['技术迭代', '客户集中', '汇率']
+- id: cash_cross_page
+  question: 2025年末货币资金余额是多少？
+  doc: 年度报告
+  pages: [5, 6]
+  any: ['18.56', '185,623.46', '1,856,234,567.12']
+- id: q3_revenue
+  question: 第三季度单季营业收入是多少？
+  doc: 经营简报
+  any: ['9.86', '98,612.34']
+- id: m9_revenue
+  question: 2025年前三季度营业收入累计多少？
+  doc: 经营简报
+  any: ['26.87']
+- id: q2_np
+  question: 2025年第二季度归属于上市公司股东的净利润是多少？
+  doc: 经营简报
+  any: ['11,234.56', '1.12']
+- id: project
+  question: 杭州智能制造基地二期项目预计什么时候投产？
+  doc: 经营简报
+  any: ['2026年二季度']
+- id: peer_pe
+  question: 中科睿控的市盈率是多少？
+  doc: 可比公司估值表
+  any: ['41.2']
+- id: peer_revenue
+  question: 博远工业2025年营业收入是多少？
+  doc: 可比公司估值表
+  any: ['66.8']
+- id: dividend_2024_image
+  question: 2024年现金分红金额是多少？
+  doc: 分红情况截图
+  any: ['12,000', '1.2亿', '1.20亿']
+- id: payout_ratio_image
+  question: 2025年现金分红占归母净利润的比例是多少？
+  doc: 分红情况截图
+  any: ['29.67']
+- id: chart_image
+  question: 根据营业收入与归母净利润图表，2023年营业收入是多少？
+  doc: 年度报告
+  pages: [4]
+  any: ['25.40', '25.4', '254,011.82', '2,540,118,203.55']
+- id: cagr_calc
+  question: 2023年到2025年营业收入的年复合增长率是多少？
+  doc: 年度报告
+  any: ['23.2']
+  llm_only: true
+- id: unanswerable
+  question: 公司2025年的员工持股计划规模是多少？
+  any: ['无法确定', '未提及', '没有']
+  llm_only: true

@@ -1,0 +1,66 @@
+# FinRAG + Milvus Standalone 生产部署编排（适用于几十 GB 级知识库与客户私有化离线交付）
+#
+# 使用方式：
+#   1. 准备 .env（可从 .env.example 复制并填入模型与口令配置）
+#   2. 一键启动：docker compose up -d
+#   3. 访问页面：http://<服务器IP>:8105/finrag
+#
+# 客户内网离线交付步骤（在有网机器执行，若客户为 x86_64 服务器加 --platform linux/amd64）：
+#   docker build --platform linux/amd64 -t finrag:latest .
+#   docker pull --platform linux/amd64 milvusdb/milvus:v2.5.10
+#   docker save -o finrag-images.tar finrag:latest milvusdb/milvus:v2.5.10
+# 拷贝 finrag-images.tar、docker-compose.yml、.env 到客户服务器后：
+#   docker load -i finrag-images.tar
+#   docker compose up -d
+
+services:
+  milvus:
+    image: milvusdb/milvus:v2.5.10
+    container_name: finrag-milvus
+    command: ["milvus", "run", "standalone"]
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      # 单容器 Standalone 模式：内置 embedded etcd + 本地磁盘存储，零外部组件依赖，适合几十 GB 生产单机
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: "/var/lib/milvus/etcd"
+      COMMON_STORAGETYPE: "local"
+      DEPLOY_MODE: "STANDALONE"
+    volumes:
+      # 请在生产环境中指向宿主机大容量数据盘目录（例如 /data/milvus）
+      - ${MILVUS_DATA_DIR:-./.data/milvus-standalone}:/var/lib/milvus
+    ports:
+      - "127.0.0.1:19530:19530"
+      - "127.0.0.1:9091:9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 15s
+      start_period: 40s
+      timeout: 10s
+      retries: 5
+
+  finrag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: finrag:latest
+    container_name: finrag-app
+    restart: unless-stopped
+    depends_on:
+      milvus:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      FINRAG_HOST: "0.0.0.0"
+      FINRAG_PORT: "8105"
+      FINRAG_DATA_DIR: "/data"
+      FINRAG_VECTOR_BACKEND: "milvus"
+      MILVUS_URI: "http://milvus:19530"
+      MILVUS_NUM_PARTITIONS: "${MILVUS_NUM_PARTITIONS:-64}"
+    volumes:
+      # 请在生产环境中指向宿主机大容量数据盘目录（例如 /data/finrag）
+      - ${FINRAG_HOST_DATA_DIR:-./.data}:/data
+    ports:
+      - "${FINRAG_PORT:-8105}:8105"

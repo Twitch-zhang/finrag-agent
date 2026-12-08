@@ -1,0 +1,14 @@
+.env
+.data
+.data-dev
+tmp
+logs
+.venv
+.models
+.idea
+.ruff_cache
+.DS_Store
+eval_report.json
+**/*.bak-ui
+**/__pycache__
+.pytest_cache

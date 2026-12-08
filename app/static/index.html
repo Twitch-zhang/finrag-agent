@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金融文档智能问答 · FinRAG</title>
+<link rel="stylesheet" href="/static/style.css?v=28">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">F</span>
+    <div><b>金融文档智能问答</b><small>上传 · 解析 · 检索 · 有据可查的回答</small></div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button type="button" data-view="chat" class="active">智能问答</button>
+    <button type="button" data-view="kb">知识库 <span class="count" id="kbCount"></span></button>
+    <button type="button" data-view="rules">切片策略</button>
+  </nav>
+  <div class="health" id="health"></div>
+</header>
+
+<main>
+  <section id="view-chat" class="view chat-view">
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside class="sessions">
+      <button type="button" class="icon-btn drawer-close" id="drawerClose" title="关闭">×</button>
+      <button type="button" class="btn primary block" id="newChat">+ 新建对话</button>
+      <div class="side-title">历史对话</div>
+      <div id="sessionList" class="session-list"></div>
+    </aside>
+
+    <div class="chat-main">
+      <div class="scope-bar">
+        <button type="button" class="btn ghost history-toggle" id="historyToggle" title="历史对话">☰ 历史</button>
+        <span>知识库</span>
+        <select id="chatKb" class="kb-select" title="切换问答使用的知识库"></select>
+        <span>检索范围</span>
+        <div class="scope">
+          <button type="button" class="btn ghost" id="scopeBtn">库内全部文档</button>
+          <div id="scopeMenu" class="popover hidden"></div>
+        </div>
+        <span class="muted" id="scopeHint"></span>
+      </div>
+      <div id="messages" class="messages"></div>
+      <form id="askForm" class="composer">
+        <textarea id="question" rows="2" maxlength="2000"
+          placeholder="例如：2025 年营业收入是多少？同比增长多少？（Enter 发送，Shift+Enter 换行）"></textarea>
+        <button type="submit" class="btn primary" id="sendBtn">发送</button>
+      </form>
+    </div>
+
+    <aside id="sourcePanel" class="source-panel hidden">
+      <div class="panel-head">
+        <b id="sourceTitle">引用原文</b>
+        <button type="button" class="icon-btn" id="closeSource" title="关闭">×</button>
+      </div>
+      <div id="sourceBody" class="panel-body"></div>
+    </aside>
+  </section>
+
+  <section id="view-kb" class="view kb-view hidden">
+    <div id="kbHome" class="kb-page">
+      <div class="page-head">
+        <div>
+          <h2>知识库</h2>
+          <p>按项目、公司或主题分库管理文档，问答只在所选知识库内检索。</p>
+        </div>
+        <div class="page-actions">
+          <label class="search" data-icon="search"><input type="search" id="kbSearch" placeholder="搜索知识库名称或描述"></label>
+          <button type="button" class="btn primary" id="newKb" data-icon="plus">新建知识库</button>
+        </div>
+      </div>
+      <div id="kbGrid" class="kb-grid"></div>
+    </div>
+
+    <div id="kbDetail" class="kb-page hidden">
+      <nav class="crumbs" aria-label="位置"><a href="#kb">知识库</a><i>/</i><b id="crumbKb"></b></nav>
+      <header class="kb-hero" id="kbHero"></header>
+      <div class="stat-row" id="kbStats"></div>
+      <div class="panel">
+        <div class="subtabs" id="kbTabs">
+          <button type="button" data-kbtab="docs">文档</button>
+          <button type="button" data-kbtab="retrieve">召回测试</button>
+          <button type="button" data-kbtab="settings">设置</button>
+        </div>
+
+        <div id="kbPanel-docs" class="kb-panel">
+          <div class="toolbar">
+            <label class="search" data-icon="search"><input type="search" id="docSearch" placeholder="搜索文件名 / 文件夹 / 公司 / 股票代码"></label>
+            <div class="seg" id="statusFilter"></div>
+            <select id="typeFilter" title="按文档类型筛选"></select>
+            <select id="sortBy" title="排序方式">
+              <option value="created">最近上传优先</option>
+              <option value="name">按文件名</option>
+              <option value="size">按文件大小</option>
+              <option value="chunks">按切片数</option>
+            </select>
+            <input type="file" id="fileInput" multiple hidden>
+            <input type="file" id="dirInput" webkitdirectory multiple hidden>
+          </div>
+          <div id="uploadList" class="upload-list"></div>
+          <div id="batchBar" class="batch-bar hidden"></div>
+          <div id="docTable" class="doc-table"></div>
+          <div class="table-foot muted" id="docFoot"></div>
+        </div>
+
+        <div id="kbPanel-retrieve" class="kb-panel hidden">
+          <div class="muted">输入一个问题，查看知识库实际召回的切片、相关度和命中通道。流程与问答一致（查询理解、混合检索、重排），但不生成回答，用来检查解析和检索效果。</div>
+          <form id="retrieveForm" class="retrieve-form">
+            <input id="retrieveQuery" maxlength="2000" placeholder="例如：2025 年营业收入是多少？" autocomplete="off">
+            <button type="submit" class="btn primary" data-icon="target">召回测试</button>
+          </form>
+          <div id="retrieveResult"></div>
+        </div>
+
+
+        <div id="kbPanel-settings" class="kb-panel hidden"></div>
+      </div>
+      <div class="drop-mask" id="dropMask"></div>
+    </div>
+
+    <div id="docPage" class="kb-page doc-page hidden">
+      <nav class="crumbs" aria-label="位置"><a href="#kb">知识库</a><i>/</i><a id="crumbDocKb" href="#kb"></a><i>/</i><b id="crumbDoc"></b></nav>
+      <div class="kb-right" id="docDetail"></div>
+    </div>
+  </section>
+
+  <section id="view-rules" class="view kb-view rules-view hidden">
+    <div class="kb-page rules-page">
+      <div class="page-head rules-head">
+        <div>
+          <h2>切片策略</h2>
+          <p>按文件类型配置切法与参数。修改后立即作用于新上传文件；已入库文件需点击重建后生效。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn primary hidden" id="rulesRebuildAll" data-icon="refresh">重建全部待更新</button>
+          <button type="button" class="btn" id="rulesRefresh" data-icon="refresh">刷新</button>
+        </div>
+      </div>
+      <div class="stat-row rules-stats" id="rulesStats"></div>
+      <div class="panel rules-panel">
+        <div class="subtabs rules-subtabs" id="ruleTabs">
+          <button type="button" data-ruletab="list">规则列表 <span class="tab-badge hidden" id="tabBadgeStale"></span></button>
+          <button type="button" data-ruletab="preview">试切预览</button>
+          <button type="button" data-ruletab="logs">变更记录 <span class="tab-badge hidden" id="tabBadgeLogs"></span></button>
+          <button type="button" data-ruletab="strategies">切法说明</button>
+        </div>
+        <div id="rulePanel" class="kb-panel"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="rowMenu" class="menu hidden" role="menu"></div>
+
+<dialog id="dlg" class="dialog">
+  <form id="dlgForm" class="form">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div class="err" id="dlgErr"></div>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="dlgCancel">取消</button>
+      <button type="submit" class="btn primary" id="dlgOk">确定</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js?v=31"></script>
+</body>
+</html>

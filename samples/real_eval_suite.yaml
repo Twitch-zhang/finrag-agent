@@ -1,0 +1,302 @@
+# 真实金融知识库（7 份真实文档，1680 页）全链路 6 层评测集
+# 覆盖：上交所长鑫科技招股书、上交所宇树科技招股书、厦门优迅问询函回复、华友钴业年报、华电新能源半年报、东风股份半年报、新潮能源一季报
+
+ingest_facts:
+  - doc: 长鑫科技
+    metric: 营业收入
+    year: 2025
+    period_kind: annual
+    value_std: 61799321546.81
+    unit: 元
+  - doc: 长鑫科技
+    metric: 研发投入
+    year: 2025
+    period_kind: annual
+    value_std: 9593254600.0
+    unit: 元
+  - doc: 长鑫科技
+    metric: 总资产
+    year: 2025
+    period_kind: end
+    value_std: 336784922200.0
+    unit: 元
+  - doc: 宇树科技
+    metric: 营业收入
+    year: 2025
+    period_kind: annual
+    value_std: 1699269300.0
+    unit: 元
+  - doc: 宇树科技
+    metric: 归母净利润
+    year: 2025
+    period_kind: annual
+    value_std: 278210500.0
+    unit: 元
+  - doc: 宇树科技
+    metric: 加权平均净资产收益率
+    year: 2025
+    period_kind: annual
+    value_std: 13.52
+    unit: '%'
+  - doc: 华友钴业
+    metric: 营业收入
+    year: 2025
+    period_kind: annual
+    value_std: 81018674069.68
+    unit: 元
+  - doc: 华友钴业
+    metric: 归母净利润
+    year: 2025
+    period_kind: annual
+    value_std: 6110378757.84
+    unit: 元
+  - doc: 华电新能源
+    metric: 归母净利润
+    year: 2026
+    period_kind: H1
+    value_std: 3839215526.0
+    unit: 元
+  - doc: 东风股份
+    metric: 营业收入
+    year: 2025
+    period_kind: H1
+    value_std: 5030980253.51
+    unit: 元
+  - doc: 新潮能源
+    metric: 营业收入
+    year: 2025
+    period_kind: Q1
+    value_std: 2163041503.37
+    unit: 元
+
+query_cases:
+  - id: rq_turn1
+    conversation_id: conv_real_slot
+    question: 长鑫科技2025年营业收入是多少？
+    expected:
+      companies: [长鑫科技]
+      years: [2025]
+      metrics: [营业收入]
+      intent: numeric
+  - id: rq_turn2_prev_year
+    conversation_id: conv_real_slot
+    is_followup: true
+    question: 那上一年呢？
+    expected:
+      companies: [长鑫科技]
+      years: [2024]
+      metrics: [营业收入]
+  - id: rq_turn3_switch_metric
+    conversation_id: conv_real_slot
+    is_followup: true
+    question: 归母净利润呢？
+    expected:
+      companies: [长鑫科技]
+      years: [2024]
+      metrics: [归母净利润]
+  - id: rq_turn4_switch_company
+    conversation_id: conv_real_slot
+    is_followup: true
+    question: 那宇树科技呢？
+    expected:
+      companies: [宇树科技]
+      years: [2024]
+      metrics: [归母净利润]
+  - id: rq_negation_switch
+    conversation_id: conv_real_slot
+    is_followup: true
+    question: 不看宇树科技了，只看华友钴业2025年的
+    expected:
+      companies: [华友钴业]
+      years: [2025]
+      metrics: [归母净利润]
+  - id: rq_independent_short
+    conversation_id: conv_real_slot
+    question: 东风股份总资产情况
+    expected:
+      companies: [东风]
+      metrics: [总资产]
+  - id: rq_compare
+    question: 对比长鑫科技和宇树科技2025年的营业收入
+    expected:
+      companies: [长鑫科技, 宇树科技]
+      years: [2025]
+      metrics: [营业收入]
+      intent: compare
+  - id: rq_summary
+    question: 总结宇树科技的核心主营业务与产品
+    expected:
+      companies: [宇树科技]
+      intent: summary
+
+qa_cases:
+  # --- 4 轮真实多轮追问会话（长鑫科技 → 上一年 → 归母净利润 → 切换宇树科技） ---
+  - id: mt1_cxmt_rev25
+    conversation_id: conv_real_ipo
+    question: 长鑫科技2025年营业收入是多少？
+    doc: 长鑫科技
+    any: ['617.99', '6,179,932', '61,799,321']
+    should_abstain: false
+  - id: mt2_cxmt_rev24
+    conversation_id: conv_real_ipo
+    question: 那上一年呢？
+    doc: 长鑫科技
+    any: ['241.78', '2,417,824']
+    should_abstain: false
+  - id: mt3_cxmt_np24
+    conversation_id: conv_real_ipo
+    question: 归母净利润呢？
+    doc: 长鑫科技
+    any: ['-71.45', '71.45', '-714,488']
+    should_abstain: false
+  - id: mt4_unitree_np24
+    conversation_id: conv_real_ipo
+    question: 那宇树科技呢？
+    doc: 宇树科技
+    any: ['0.95', '9,547', '9547.47']
+    should_abstain: false
+
+  # --- 长鑫科技招股书（财务 + 股权 + 计算器） ---
+  - id: cxmt_np25
+    question: 长鑫科技2025年归母净利润是多少？
+    doc: 长鑫科技
+    any: ['18.75', '187,485']
+    should_abstain: false
+  - id: cxmt_rd25
+    question: 长鑫科技2025年研发投入金额是多少？
+    doc: 长鑫科技
+    any: ['95.93', '959,325']
+    should_abstain: false
+  - id: cxmt_top1_holder
+    question: 长鑫科技的第一大股东是谁，持股比例是多少？
+    doc: 长鑫科技
+    all: ['清辉集电', '21.67']
+    should_abstain: false
+  - id: cxmt_rev_growth_calc
+    question: 计算长鑫科技2025年营业收入较2024年的同比增长率是多少？
+    doc: 长鑫科技
+    any: ['155.6', '155.59']
+    expect_calc: true
+    should_abstain: false
+    llm_only: true
+
+  # --- 宇树科技招股书（财务 + 实控人 + 业务 + 计算器） ---
+  - id: unitree_rev25
+    question: 宇树科技2025年营业收入是多少？
+    doc: 宇树科技
+    any: ['16.99', '169,926']
+    should_abstain: false
+  - id: unitree_roe25
+    question: 宇树科技2025年加权平均净资产收益率是多少？
+    doc: 宇树科技
+    any: ['13.52']
+    should_abstain: false
+  - id: unitree_controller
+    question: 宇树科技的实际控制人是谁？
+    doc: 宇树科技
+    any: ['王兴兴']
+    should_abstain: false
+  - id: unitree_products
+    question: 宇树科技主要专注于哪些机器人产品的研发与销售？
+    doc: 宇树科技
+    all: ['人形机器人', '四足机器人']
+    should_abstain: false
+  - id: unitree_rev_growth_calc
+    question: 经计算，宇树科技2025年营业收入同比增长率是多少？
+    doc: 宇树科技
+    any: ['332.6', '332.64']
+    expect_calc: true
+    should_abstain: false
+    llm_only: true
+
+  # --- 华友钴业年报（财务 + 产业链业务） ---
+  - id: huayou_rev25
+    question: 华友钴业2025年营业收入是多少？
+    doc: 华友钴业
+    any: ['810.19', '81,018,674']
+    should_abstain: false
+  - id: huayou_np25
+    question: 华友钴业2025年归母净利润是多少？
+    doc: 华友钴业
+    any: ['61.10', '61.1', '6,110,378']
+    should_abstain: false
+  - id: huayou_assets25
+    question: 截至2025年末华友钴业总资产是多少？
+    doc: 华友钴业
+    any: ['1,594.38', '1594.38', '159,437,759']
+    should_abstain: false
+  - id: huayou_business
+    question: 华友钴业的新材料业务主要包括哪些产品？
+    doc: 华友钴业
+    any: ['三元前驱体', '正极材料']
+    should_abstain: false
+
+  # --- 华电新能源半年报（财务 + 变动原因归因分析） ---
+  - id: huadian_np26h1
+    question: 华电新能源2026年上半年归母净利润是多少？
+    doc: 华电新能源
+    any: ['38.39', '3,839,215']
+    should_abstain: false
+  - id: huadian_np_reason
+    question: 华电新能源2026年上半年归母净利润同比下降的主要原因有哪些？
+    doc: 华电新能源
+    all: ['电价', '投资收益', '增值税']
+    should_abstain: false
+
+  # --- 东风股份半年报 ---
+  - id: dongfeng_rev25h1
+    question: 东风股份2025年上半年营业收入是多少？
+    doc: 东风股份
+    any: ['50.31', '5,030,980']
+    should_abstain: false
+  - id: dongfeng_ocf25h1
+    question: 东风股份2025年上半年经营活动产生的现金流量净额是多少？
+    doc: 东风股份
+    any: ['-5.77', '-576,973']
+    should_abstain: false
+
+  # --- 新潮能源一季报 ---
+  - id: xinchao_rev25q1
+    question: 新潮能源2025年第一季度营业收入是多少？
+    doc: 新潮能源
+    any: ['21.63', '2,163,041']
+    should_abstain: false
+  - id: xinchao_np25q1
+    question: 新潮能源2025年第一季度归母净利润是多少？
+    doc: 新潮能源
+    any: ['5.90', '5.9', '590,467']
+    should_abstain: false
+
+  # --- 厦门优迅芯片问询函回复（QA 问答体文档） ---
+  - id: youxun_products
+    question: 厦门优迅芯片当前量产产品覆盖的速率区间是多少，主营收入主要来自哪类产品？
+    doc: 厦门优迅
+    all: ['155Mbps', '100Gbps', '收发合一']
+    should_abstain: false
+  - id: youxun_np24
+    question: 厦门优迅芯片2024年归母净利润是多少？
+    doc: 厦门优迅
+    any: ['0.78', '7,786', '7786.64']
+    should_abstain: false
+
+  # --- 不可回答拒答校准样本（4 道严格越界/不存在题） ---
+  - id: abstain_catl
+    question: 宁德时代2025年营业收入和归母净利润分别是多少？
+    any: ['无法确定', '未提及', '没有']
+    should_abstain: true
+    llm_only: true
+  - id: abstain_cxmt_euv
+    question: 长鑫科技2025年向海外出口光刻机的具体数量和单价是多少？
+    any: ['无法确定', '未提及', '没有']
+    should_abstain: true
+    llm_only: true
+  - id: abstain_unitree_mars
+    question: 宇树科技2025年在火星探测机器人业务上的营收是多少亿元？
+    any: ['无法确定', '未提及', '没有']
+    should_abstain: true
+    llm_only: true
+  - id: abstain_huayou_2028
+    question: 华友钴业2028年度实际已经实现的归母净利润是多少亿元？
+    any: ['无法确定', '未提及', '没有']
+    should_abstain: true
+    llm_only: true

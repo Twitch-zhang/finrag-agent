@@ -1,0 +1,5 @@
+# 可选：仅在 FINRAG_EMBED_PROVIDER=qwen / bge 时需要
+# PyTorch 请按服务器平台（CPU / CUDA）安装合适版本
+sentence-transformers>=2.7,<6
+transformers>=4.51,<5
+modelscope>=1.23,<2
